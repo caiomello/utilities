@@ -138,4 +138,23 @@ struct DateExtensionsTests {
     @Test func shortStyleAbbreviatesBeyondTheNextTwelveMonths() throws {
         #expect(try fixedDate(year: 2100, month: 3, day: 5).text(style: .short) == "Mar 5, 2100")
     }
+
+    @Test func whenStyleIsShortNearFuture_whenDateIsTomorrow_shouldSayTomorrow() throws {
+        #expect(try date(byAdding: .day, value: 1).text(style: .shortNearFuture) == "Tomorrow")
+    }
+
+    @Test func whenStyleIsShortNearFuture_whenDateIsThisWeek_shouldShowWeekday() throws {
+        let date = try date(byAdding: .day, value: 3)
+        let weekday = calendar.weekdaySymbols[calendar.component(.weekday, from: date) - 1]
+
+        #expect(date.text(style: .shortNearFuture) == weekday)
+    }
+
+    @Test func whenStyleIsShortNearFuture_whenDateIsWithinTheNextTwelveMonths_shouldShowAbbreviatedMonthAndDay() throws {
+        #expect(try fixedDate(year: 2000, month: 1, day: 15).text(style: .shortNearFuture) == "Jan 15")
+    }
+
+    @Test func whenStyleIsShortNearFuture_whenDateIsBeyondTheNextTwelveMonths_shouldShowAbbreviatedMonthDayAndYear() throws {
+        #expect(try fixedDate(year: 2100, month: 3, day: 5).text(style: .shortNearFuture) == "Mar 5, 2100")
+    }
 }

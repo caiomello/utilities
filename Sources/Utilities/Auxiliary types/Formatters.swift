@@ -26,6 +26,12 @@ enum Formatters {
         return formatter
     }()
 
+    static let shortNearFutureDateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "MMM d"
+        return formatter
+    }()
+
     static let weekdayDateFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.dateFormat = "EEEE"

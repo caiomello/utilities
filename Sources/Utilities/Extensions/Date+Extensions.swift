@@ -94,6 +94,7 @@ extension Date {
 public enum DateTextStyle {
     case full
     case short
+    case shortNearFuture
     case year
 }
 
@@ -112,6 +113,12 @@ extension Date {
             case .short:
                 if isInTheNextTwelveMonths {
                     return Formatters.nearFutureDateFormatter.string(from: self)
+                } else {
+                    return Formatters.shortDateFormatter.string(from: self)
+                }
+            case .shortNearFuture:
+                if isInTheNextTwelveMonths {
+                    return Formatters.shortNearFutureDateFormatter.string(from: self)
                 } else {
                     return Formatters.shortDateFormatter.string(from: self)
                 }
