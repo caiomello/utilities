@@ -12,71 +12,71 @@ import Foundation
 
 extension Date {
     public var year: Int {
-        return Calendar.current.dateComponents([.year], from: self).year!
+        return Calendar.gregorian.dateComponents([.year], from: self).year!
     }
 
     public var isYesterday: Bool {
-        return Calendar.current.isDateInYesterday(self)
+        return Calendar.gregorian.isDateInYesterday(self)
     }
 
     public var isToday: Bool {
-        return Calendar.current.isDateInToday(self)
+        return Calendar.gregorian.isDateInToday(self)
     }
 
     public var isTomorrow: Bool {
-        return Calendar.current.isDateInTomorrow(self)
+        return Calendar.gregorian.isDateInTomorrow(self)
     }
 
     public var isInThePast: Bool {
-        return Calendar.current.compare(self, to: Date(), toGranularity: .day) == .orderedAscending
+        return Calendar.gregorian.compare(self, to: Date(), toGranularity: .day) == .orderedAscending
     }
 
     public var isInTheFuture: Bool {
-        return Calendar.current.compare(self, to: Date(), toGranularity: .day) == .orderedDescending
+        return Calendar.gregorian.compare(self, to: Date(), toGranularity: .day) == .orderedDescending
     }
 
     public var isBeforeThreeMonthsAgo: Bool {
-        let threeMonthsAgo = Calendar.current.date(byAdding: .month, value: -3, to: Date())
-        return Calendar.current.compare(self, to: threeMonthsAgo!, toGranularity: .month) == .orderedAscending
+        let threeMonthsAgo = Calendar.gregorian.date(byAdding: .month, value: -3, to: Date())
+        return Calendar.gregorian.compare(self, to: threeMonthsAgo!, toGranularity: .month) == .orderedAscending
     }
 
     public var isBeforeSixMonthsAgo: Bool {
-        let sixMonthsAgo = Calendar.current.date(byAdding: .month, value: -6, to: Date())
-        return Calendar.current.compare(self, to: sixMonthsAgo!, toGranularity: .month) == .orderedAscending
+        let sixMonthsAgo = Calendar.gregorian.date(byAdding: .month, value: -6, to: Date())
+        return Calendar.gregorian.compare(self, to: sixMonthsAgo!, toGranularity: .month) == .orderedAscending
     }
 
     public var isInTheLastWeek: Bool {
-        let oneWeekAgo = Calendar.current.date(byAdding: .day, value: -7, to: Date())
-        return Calendar.current.compare(self, to: oneWeekAgo!, toGranularity: .day) == .orderedDescending
+        let oneWeekAgo = Calendar.gregorian.date(byAdding: .day, value: -7, to: Date())
+        return Calendar.gregorian.compare(self, to: oneWeekAgo!, toGranularity: .day) == .orderedDescending
     }
 
     public var isInTheLastTwoWeeks: Bool {
-        let twoWeeksAgo = Calendar.current.date(byAdding: .day, value: -14, to: Date())
-        return Calendar.current.compare(self, to: twoWeeksAgo!, toGranularity: .day) == .orderedDescending
+        let twoWeeksAgo = Calendar.gregorian.date(byAdding: .day, value: -14, to: Date())
+        return Calendar.gregorian.compare(self, to: twoWeeksAgo!, toGranularity: .day) == .orderedDescending
     }
 
     public var isInTheNextTwelveMonths: Bool {
-        let twelveMonthsFromNow = Calendar.current.date(byAdding: .month, value: 12, to: Date())
-        let firstDayOfTwelveMonthsFromNow = Calendar.current.date(bySetting: .day, value: 1, of: twelveMonthsFromNow!)
-        return Calendar.current.compare(self, to: firstDayOfTwelveMonthsFromNow!, toGranularity: .month) == .orderedAscending
+        let twelveMonthsFromNow = Calendar.gregorian.date(byAdding: .month, value: 12, to: Date())
+        let firstDayOfTwelveMonthsFromNow = Calendar.gregorian.date(bySetting: .day, value: 1, of: twelveMonthsFromNow!)
+        return Calendar.gregorian.compare(self, to: firstDayOfTwelveMonthsFromNow!, toGranularity: .month) == .orderedAscending
     }
 
     public var isThisWeek: Bool {
-        let sixDaysFromNow = Calendar.current.date(byAdding: .day, value: 6, to: Date())
-        return isInTheFuture && Calendar.current.compare(self, to: sixDaysFromNow!, toGranularity: .day) == .orderedAscending
+        let sixDaysFromNow = Calendar.gregorian.date(byAdding: .day, value: 6, to: Date())
+        return isInTheFuture && Calendar.gregorian.compare(self, to: sixDaysFromNow!, toGranularity: .day) == .orderedAscending
     }
 
     public var isThisMonth: Bool {
-        return Calendar.current.isDate(self, equalTo: Date(), toGranularity: .month)
+        return Calendar.gregorian.isDate(self, equalTo: Date(), toGranularity: .month)
     }
 
     public var isNextMonth: Bool {
-        let nextMonth = Calendar.current.date(byAdding: .month, value: 1, to: Date())
-        return Calendar.current.isDate(self, equalTo: nextMonth!, toGranularity: .month)
+        let nextMonth = Calendar.gregorian.date(byAdding: .month, value: 1, to: Date())
+        return Calendar.gregorian.isDate(self, equalTo: nextMonth!, toGranularity: .month)
     }
 
     public var isThisYear: Bool {
-        return Calendar.current.isDate(self, equalTo: Date(), toGranularity: .year)
+        return Calendar.gregorian.isDate(self, equalTo: Date(), toGranularity: .year)
     }
 
     public var isNextYear: Bool {
